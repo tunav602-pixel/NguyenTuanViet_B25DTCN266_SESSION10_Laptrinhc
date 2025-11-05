@@ -1,49 +1,33 @@
 #include <stdio.h>
-
-// Hàm con Bubble Sort (có tối ưu dừng sớm)
-void bubbleSort(int arr[], int n) {
-    int i, j, temp;
-    int swapped;
-
-    for (i = 0; i < n - 1; i++) {
-        swapped = 0; // Biến kiểm tra xem có hoán đổi hay không
-
-        for (j = 0; j < n - i - 1; j++) {
-            if (arr[j] > arr[j + 1]) {
-                // Hoán đổi nếu phần tử sau nhỏ hơn phần tử trước
-                temp = arr[j];
-                arr[j] = arr[j + 1];
-                arr[j + 1] = temp;
-                swapped = 1;
-            }
-        }
-
-        // Nếu không có hoán đổi nào => mảng đã được sắp xếp => dừng
-        if (swapped == 0)
-            break;
-    }
-}
+#include <limits.h> // để dùng INT_MIN
 
 int main() {
-    int n;
+    int arr[] = {12, 45, 7, 89, 45, 23, 89, 5}; // Khởi tạo mảng
+    int n = sizeof(arr) / sizeof(arr[0]);
 
-    printf("n = ");
-    scanf("%d", &n);
-
-    int arr[n];
-    printf("arr = ");
-    for (int i = 0; i < n; i++) {
-        scanf("%d", &arr[i]);
+    if (n < 2) {
+        printf("Loi: Mang phai co it nhat 2 phan tu.\n");
+        return 0;
     }
 
-    // Gọi hàm sắp xếp
-    bubbleSort(arr, n);
+    int max1 = INT_MIN; // Lớn nhất
+    int max2 = INT_MIN; // Lớn thứ hai
 
-    printf("Mang sau khi sap xep theo thu tu tang dan:\n");
     for (int i = 0; i < n; i++) {
-        printf("%d ", arr[i]);
+        if (arr[i] > max1) {
+            max2 = max1; // cập nhật max2 trước
+            max1 = arr[i]; // cập nhật max1
+        } else if (arr[i] > max2 && arr[i] < max1) {
+            max2 = arr[i]; // cập nhật max2 nếu arr[i] nhỏ hơn max1 nhưng lớn hơn max2
+        }
     }
-    printf("\n");
+
+    if (max2 == INT_MIN) {
+        printf("Khong co phan tu lon thu hai trong mang.\n");
+    } else {
+        printf("Phan tu lon nhat: %d\n", max1);
+        printf("Phan tu lon thu hai: %d\n", max2);
+    }
 
     return 0;
 }

@@ -1,33 +1,62 @@
 #include <stdio.h>
 
-int linearSearch(int arr[],int n ,int  x){
-	for(int i = 0; i < n ;i++){
-		if(x == arr[i]){
-			return i; // tìm thấy
-		}
-	}
-	return -1; // ko thấy
-}
-int main (){
+int main( ){
 	int n;
-	int arr[10];
 	int x;
 	int tmp;
-	
 	printf("Nhap n:");
-	scanf("%d",&n);
+	scanf("%d", &n);
+	int arr[n];
 	
-	for(int i = 0; i < n ;i++){
-		printf("Nhap arr[%d]: ",i);
+	for ( int i = 0; i < n ; i++){
+		printf("Nhap arr[%d] = ",i);
 		scanf("%d", &arr[i]);
-}
-    printf("Nhap gia tri x can tim:");
-    scanf("%d", &x);
+	}
+	printf("Mang sau khi nhap la:\n");
+	for(int i = 0 ; i < n ; i++){
+		printf("%5d",arr[i]);
+	}
 	
-	tmp = linearSearch (arr , n , x);
-	if(linearSearch(arr , n , x ) != -1){
-	printf("So %d duoc tim thay o phan tu thu %d cua mang",x,tmp);
-}   else {
-	printf("Khong tim thay");
+	for(int i = 0 ; i < n-1 ; i++){
+		for(int j = 0; j < n -1 -i ;j++){
+			if(arr[j]>arr[j+1]){
+				tmp = arr[j];
+				arr[j] = arr[j+1];
+				arr[j+1] = tmp;
+			}
+		}
+	}
+	printf("\nMang sau khi sap xep tang dan la:\n");
+	for(int i = 0 ; i < n; i++){
+		printf("%5d" , arr[i]);	
+	}
+	printf("\n");
+	
+	int left = 0;
+    int right = n -1;
+    int mid;
+    int found = 0;
+    printf("Nhap chu so can tim:");
+    scanf("%d", &x);
+    
+    
+        while( left <= right ){
+        	mid = (left + right)/2;
+        	if(arr[mid] == x){
+        		found = 1;
+        		break;
+			}else if(arr[mid] < x){
+				// tìm bên phải
+				left = mid + 1;
+		   	}else{
+		   	 // tìm bên trái
+			   	right = mid - 1;
+			   } 
+		}
+		if(found){
+			printf("arr[%d] = %d",mid , x);
+		} else {
+			printf("Khong tim thay ");
+		}
 }
-}
+ 

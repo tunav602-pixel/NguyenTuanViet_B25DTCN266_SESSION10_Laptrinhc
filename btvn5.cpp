@@ -1,43 +1,33 @@
 #include <stdio.h>
-void linearSearch(int arr[10],int n ,int  x,int count ){
-	for(int i = 0; i < n ;i++){
-		if(x == arr[i]){
-			return i; // tìm thấy
-		}
-	}
-	for(int i = 0 ; i < n ; i++){
-	 if(arr[i] == x){
-	 	count++;
-	 }
-	return -1; // ko thấy
-}
-}
-int main (){
-	int n;
-	int arr[10];
-	int x;
-	int tmp;
-	int count = 0;
-	printf("Nhap n:");
-	scanf("%d",&n);
-	
-	for(int i = 0; i < n ;i++){
-		printf("Nhap arr[%d]: ",i);
-		scanf("%d", &arr[i]);
-}
-    printf("Nhap gia tri x can tim:");
-    scanf("%d", &x);
-	
-	linearSearch (arr , n , x);
-	if(linearSearch(arr , n , x ) != -1){
-	printf("So %d duoc tim thay o phan tu thu %d cua mang",x,tmp);
-}   else {
-	printf("Khong tim thay");
-	
-	for(int i = 0 ; i< n ; i++){
-		if(arr[i] == x){
-			printf("Chu so %d xuat hien % lan trong mang", x , count);
-		}
-	}
-}
+#include <string.h>
+
+int main() {
+    // 🔹 Khởi tạo mảng 1 chiều các chuỗi (dưới dạng mảng 2 chiều ký tự)
+    char arr[][20] = {"apple", "banana", "cherry", "orange", "grape", "mango"};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    // 🔹 Nhập chuỗi cần tìm
+    char x[20];
+    printf("Nhap chuoi can tim: ");
+    fgets(x, sizeof(x), stdin);
+
+    // Xóa ký tự '\n' nếu người dùng bấm Enter
+    x[strcspn(x, "\n")] = '\0';
+
+    // 🔹 Thuật toán tìm kiếm tuyến tính
+    int index = -1; // -1 = chưa tìm thấy
+    for (int i = 0; i < n; i++) {
+        if (strcmp(arr[i], x) == 0) { // so sánh chuỗi
+            index = i;
+            break; // dừng lại nếu đã tìm thấy
+        }
+    }
+
+    // 🔹 Kết quả
+    if (index != -1)
+        printf("Tim thay tai vi tri thu %d trong mang.\n", index);
+    else
+        printf("Khong tim thay chuoi trong mang.\n");
+
+    return 0;
 }
